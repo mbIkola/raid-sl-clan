@@ -1,0 +1,1877 @@
+{
+  "id": "a8e2091a1f034022a7b6eb47868bbf91",
+  "name": "Titus: Dorothy + Searsha (magmoheart)",
+  "perChampionRules": [],
+  "resets": [],
+  "boss": "hydra",
+  "champions": [
+    {
+      "heroId": 58370,
+      "heroTypeId": 8576,
+      "name": "Androc the Glorious",
+      "rules": [
+        {
+          "skillId": 85703,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 85703
+          },
+          "name": "01 · Opener: RES and turn meter",
+          "when": {
+            "kind": "championTurnIs",
+            "op": "Eq",
+            "turns": 1
+          }
+        },
+        {
+          "skillId": 85702,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 85702
+          },
+          "name": "02 · Rescue Titus: hit the devouring head",
+          "when": {
+            "kind": "and",
+            "operands": [
+              {
+                "kind": "devoured",
+                "scope": "Allies",
+                "ids": [
+                  9906
+                ],
+                "heroIds": [
+                  52458
+                ]
+              },
+              {
+                "kind": "subject",
+                "scope": "Enemies",
+                "quantifier": "Any",
+                "inner": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        700
+                      ],
+                      "scope": "All",
+                      "matchMode": "AnyOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "skillId": 85702,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 85702
+          },
+          "name": "03 · Extend team buffs"
+        },
+        {
+          "skillId": 85701,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "and",
+                        "operands": [
+                          {
+                            "kind": "heroTypeInSet",
+                            "ids": [
+                              26080,
+                              26090,
+                              26100,
+                              26110
+                            ]
+                          },
+                          {
+                            "kind": "not",
+                            "inner": {
+                              "kind": "hasEffects",
+                              "ids": [
+                                431
+                              ],
+                              "scope": "All",
+                              "matchMode": "AnyOf"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411,
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                }
+              }
+            ]
+          },
+          "name": "04 · A1: prefer a safe head"
+        },
+        {
+          "skillId": 85701,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 85701
+          },
+          "name": "05 · A1 fallback"
+        }
+      ]
+    },
+    {
+      "heroId": 45219,
+      "heroTypeId": 8896,
+      "name": "Vault Keeper Wixwell",
+      "rules": [
+        {
+          "skillId": 88903,
+          "target": {
+            "kind": "firstMatching",
+            "side": "Allies",
+            "match": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "heroTypeInSet",
+                  "ids": [
+                    8896
+                  ]
+                },
+                {
+                  "kind": "heroIs",
+                  "heroIds": [
+                    45219
+                  ]
+                }
+              ]
+            }
+          },
+          "name": "01 · Opener: Intercept on Wixwell and team Shield",
+          "when": {
+            "kind": "championTurnIs",
+            "op": "Eq",
+            "turns": 1
+          }
+        },
+        {
+          "skillId": 88901,
+          "target": {
+            "kind": "firstMatching",
+            "side": "Enemies",
+            "match": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "heroTypeInSet",
+                      "ids": [
+                        26040,
+                        26050,
+                        26060,
+                        26070
+                      ]
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "hasEffects",
+                        "ids": [
+                          431
+                        ],
+                        "scope": "All",
+                        "matchMode": "AnyOf"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    40
+                  ],
+                  "scope": "Debuffs",
+                  "matchMode": "NoneOf"
+                }
+              ]
+            }
+          },
+          "name": "02 · Provoke uncovered Decay with A1",
+          "when": {
+            "kind": "subject",
+            "scope": "Enemies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "heroTypeInSet",
+                      "ids": [
+                        26040,
+                        26050,
+                        26060,
+                        26070
+                      ]
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "hasEffects",
+                        "ids": [
+                          431
+                        ],
+                        "scope": "All",
+                        "matchMode": "AnyOf"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    40
+                  ],
+                  "scope": "Debuffs",
+                  "matchMode": "NoneOf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "skillId": 88902,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 88902
+          },
+          "name": "03 · Grow shields and extend buffs"
+        },
+        {
+          "skillId": 88901,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        700
+                      ],
+                      "scope": "All",
+                      "matchMode": "AnyOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "and",
+                        "operands": [
+                          {
+                            "kind": "heroTypeInSet",
+                            "ids": [
+                              26080,
+                              26090,
+                              26100,
+                              26110
+                            ]
+                          },
+                          {
+                            "kind": "not",
+                            "inner": {
+                              "kind": "hasEffects",
+                              "ids": [
+                                431
+                              ],
+                              "scope": "All",
+                              "matchMode": "AnyOf"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411,
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                }
+              }
+            ]
+          },
+          "name": "04 · A1: rescue or a safe head"
+        },
+        {
+          "skillId": 88901,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 88901
+          },
+          "name": "05 · A1 fallback"
+        }
+      ]
+    },
+    {
+      "heroId": 59758,
+      "heroTypeId": 10736,
+      "name": "Dorothy Gale",
+      "rules": [
+        {
+          "skillId": 107303,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 107303
+          },
+          "name": "01 · Opener: spread starting shields",
+          "when": {
+            "kind": "championTurnIs",
+            "op": "Eq",
+            "turns": 1
+          }
+        },
+        {
+          "skillId": 107303,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 107303
+          },
+          "name": "02 · Restore a missing shield on available Titus",
+          "when": {
+            "kind": "and",
+            "operands": [
+              {
+                "kind": "not",
+                "inner": {
+                  "kind": "devoured",
+                  "scope": "Allies",
+                  "ids": [
+                    9906
+                  ],
+                  "heroIds": [
+                    52458
+                  ]
+                }
+              },
+              {
+                "kind": "not",
+                "inner": {
+                  "kind": "allyDead",
+                  "ids": [
+                    9906
+                  ],
+                  "heroIds": [
+                    52458
+                  ]
+                }
+              },
+              {
+                "kind": "or",
+                "operands": [
+                  {
+                    "kind": "and",
+                    "operands": [
+                      {
+                        "kind": "hasEffects",
+                        "ids": [
+                          280
+                        ],
+                        "scope": "Buffs",
+                        "matchMode": "AnyOf"
+                      },
+                      {
+                        "kind": "subject",
+                        "scope": "Allies",
+                        "quantifier": "Any",
+                        "inner": {
+                          "kind": "and",
+                          "operands": [
+                            {
+                              "kind": "and",
+                              "operands": [
+                                {
+                                  "kind": "heroTypeInSet",
+                                  "ids": [
+                                    9906
+                                  ]
+                                },
+                                {
+                                  "kind": "heroIs",
+                                  "heroIds": [
+                                    52458
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "hasEffects",
+                              "ids": [
+                                280
+                              ],
+                              "scope": "Buffs",
+                              "matchMode": "NoneOf"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "and",
+                    "operands": [
+                      {
+                        "kind": "hasEffects",
+                        "ids": [
+                          370
+                        ],
+                        "scope": "Buffs",
+                        "matchMode": "AnyOf"
+                      },
+                      {
+                        "kind": "subject",
+                        "scope": "Allies",
+                        "quantifier": "Any",
+                        "inner": {
+                          "kind": "and",
+                          "operands": [
+                            {
+                              "kind": "and",
+                              "operands": [
+                                {
+                                  "kind": "heroTypeInSet",
+                                  "ids": [
+                                    9906
+                                  ]
+                                },
+                                {
+                                  "kind": "heroIs",
+                                  "heroIds": [
+                                    52458
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "hasEffects",
+                              "ids": [
+                                370
+                              ],
+                              "scope": "Buffs",
+                              "matchMode": "NoneOf"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "and",
+                    "operands": [
+                      {
+                        "kind": "hasEffects",
+                        "ids": [
+                          880
+                        ],
+                        "scope": "Buffs",
+                        "matchMode": "AnyOf"
+                      },
+                      {
+                        "kind": "subject",
+                        "scope": "Allies",
+                        "quantifier": "Any",
+                        "inner": {
+                          "kind": "and",
+                          "operands": [
+                            {
+                              "kind": "and",
+                              "operands": [
+                                {
+                                  "kind": "heroTypeInSet",
+                                  "ids": [
+                                    9906
+                                  ]
+                                },
+                                {
+                                  "kind": "heroIs",
+                                  "heroIds": [
+                                    52458
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "hasEffects",
+                              "ids": [
+                                880
+                              ],
+                              "scope": "Buffs",
+                              "matchMode": "NoneOf"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "skillId": 107302,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 107302
+          },
+          "name": "03 · Decrease DEF only if a targetable head needs it",
+          "when": {
+            "kind": "subject",
+            "scope": "Enemies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                },
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    151
+                  ],
+                  "scope": "Debuffs",
+                  "matchMode": "NoneOf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "skillId": 107301,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        700
+                      ],
+                      "scope": "All",
+                      "matchMode": "AnyOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "and",
+                        "operands": [
+                          {
+                            "kind": "heroTypeInSet",
+                            "ids": [
+                              26080,
+                              26090,
+                              26100,
+                              26110
+                            ]
+                          },
+                          {
+                            "kind": "not",
+                            "inner": {
+                              "kind": "hasEffects",
+                              "ids": [
+                                431
+                              ],
+                              "scope": "All",
+                              "matchMode": "AnyOf"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411,
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                }
+              }
+            ]
+          },
+          "name": "04 · A1: rescue or a safe head"
+        },
+        {
+          "skillId": 107301,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 107301
+          },
+          "name": "05 · A1 fallback"
+        }
+      ]
+    },
+    {
+      "heroId": 52458,
+      "heroTypeId": 9906,
+      "name": "Titus Blackplume",
+      "rules": [
+        {
+          "skillId": 99002,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "and",
+                      "operands": [
+                        {
+                          "kind": "hasEffects",
+                          "ids": [
+                            431
+                          ],
+                          "scope": "All",
+                          "matchMode": "AnyOf"
+                        },
+                        {
+                          "kind": "hasEffects",
+                          "ids": [
+                            410,
+                            411,
+                            670
+                          ],
+                          "scope": "Buffs",
+                          "matchMode": "NoneOf"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        151
+                      ],
+                      "scope": "Debuffs",
+                      "matchMode": "AnyOf"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        431
+                      ],
+                      "scope": "All",
+                      "matchMode": "AnyOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "name": "01 · A2: safe exposed neck first",
+          "when": {
+            "kind": "and",
+            "operands": [
+              {
+                "kind": "hasEffects",
+                "ids": [
+                  280,
+                  370,
+                  880
+                ],
+                "scope": "Buffs",
+                "matchMode": "AnyOf"
+              },
+              {
+                "kind": "subject",
+                "scope": "Enemies",
+                "quantifier": "Any",
+                "inner": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        431
+                      ],
+                      "scope": "All",
+                      "matchMode": "AnyOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "skillId": 99002,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "and",
+                      "operands": [
+                        {
+                          "kind": "not",
+                          "inner": {
+                            "kind": "and",
+                            "operands": [
+                              {
+                                "kind": "heroTypeInSet",
+                                "ids": [
+                                  26080,
+                                  26090,
+                                  26100,
+                                  26110
+                                ]
+                              },
+                              {
+                                "kind": "not",
+                                "inner": {
+                                  "kind": "hasEffects",
+                                  "ids": [
+                                    431
+                                  ],
+                                  "scope": "All",
+                                  "matchMode": "AnyOf"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "hasEffects",
+                          "ids": [
+                            410,
+                            411,
+                            670
+                          ],
+                          "scope": "Buffs",
+                          "matchMode": "NoneOf"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        151
+                      ],
+                      "scope": "Debuffs",
+                      "matchMode": "AnyOf"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "and",
+                        "operands": [
+                          {
+                            "kind": "heroTypeInSet",
+                            "ids": [
+                              26080,
+                              26090,
+                              26100,
+                              26110
+                            ]
+                          },
+                          {
+                            "kind": "not",
+                            "inner": {
+                              "kind": "hasEffects",
+                              "ids": [
+                                431
+                              ],
+                              "scope": "All",
+                              "matchMode": "AnyOf"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "name": "02 · A2: hit another safe head to damage Hexed Torment",
+          "when": {
+            "kind": "and",
+            "operands": [
+              {
+                "kind": "hasEffects",
+                "ids": [
+                  280,
+                  370,
+                  880
+                ],
+                "scope": "Buffs",
+                "matchMode": "AnyOf"
+              },
+              {
+                "kind": "subject",
+                "scope": "Enemies",
+                "quantifier": "Any",
+                "inner": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "and",
+                      "operands": [
+                        {
+                          "kind": "heroTypeInSet",
+                          "ids": [
+                            26080,
+                            26090,
+                            26100,
+                            26110
+                          ]
+                        },
+                        {
+                          "kind": "not",
+                          "inner": {
+                            "kind": "hasEffects",
+                            "ids": [
+                              431
+                            ],
+                            "scope": "All",
+                            "matchMode": "AnyOf"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        440
+                      ],
+                      "scope": "Debuffs",
+                      "matchMode": "AnyOf"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "subject",
+                "scope": "Enemies",
+                "quantifier": "Any",
+                "inner": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "and",
+                        "operands": [
+                          {
+                            "kind": "heroTypeInSet",
+                            "ids": [
+                              26080,
+                              26090,
+                              26100,
+                              26110
+                            ]
+                          },
+                          {
+                            "kind": "not",
+                            "inner": {
+                              "kind": "hasEffects",
+                              "ids": [
+                                431
+                              ],
+                              "scope": "All",
+                              "matchMode": "AnyOf"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "skillId": 99002,
+          "target": {
+            "kind": "sorted",
+            "side": "Enemies",
+            "statKey": "Def",
+            "direction": "Ascending",
+            "match": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "heroTypeInSet",
+                      "ids": [
+                        26080,
+                        26090,
+                        26100,
+                        26110
+                      ]
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "hasEffects",
+                        "ids": [
+                          431
+                        ],
+                        "scope": "All",
+                        "matchMode": "AnyOf"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411,
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                }
+              ]
+            }
+          },
+          "name": "03 · A2: kill targetable Torment directly",
+          "when": {
+            "kind": "and",
+            "operands": [
+              {
+                "kind": "hasEffects",
+                "ids": [
+                  280,
+                  370,
+                  880
+                ],
+                "scope": "Buffs",
+                "matchMode": "AnyOf"
+              },
+              {
+                "kind": "subject",
+                "scope": "Enemies",
+                "quantifier": "Any",
+                "inner": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "and",
+                      "operands": [
+                        {
+                          "kind": "heroTypeInSet",
+                          "ids": [
+                            26080,
+                            26090,
+                            26100,
+                            26110
+                          ]
+                        },
+                        {
+                          "kind": "not",
+                          "inner": {
+                            "kind": "hasEffects",
+                            "ids": [
+                              431
+                            ],
+                            "scope": "All",
+                            "matchMode": "AnyOf"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "skillId": 99002,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        151
+                      ],
+                      "scope": "Debuffs",
+                      "matchMode": "AnyOf"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411,
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                }
+              }
+            ]
+          },
+          "name": "04 · A2: safe live head only",
+          "when": {
+            "kind": "and",
+            "operands": [
+              {
+                "kind": "hasEffects",
+                "ids": [
+                  280,
+                  370,
+                  880
+                ],
+                "scope": "Buffs",
+                "matchMode": "AnyOf"
+              },
+              {
+                "kind": "subject",
+                "scope": "Enemies",
+                "quantifier": "Any",
+                "inner": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411,
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "skillId": 99001,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        700
+                      ],
+                      "scope": "All",
+                      "matchMode": "AnyOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "and",
+                        "operands": [
+                          {
+                            "kind": "heroTypeInSet",
+                            "ids": [
+                              26080,
+                              26090,
+                              26100,
+                              26110
+                            ]
+                          },
+                          {
+                            "kind": "not",
+                            "inner": {
+                              "kind": "hasEffects",
+                              "ids": [
+                                431
+                              ],
+                              "scope": "All",
+                              "matchMode": "AnyOf"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411,
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                }
+              }
+            ]
+          },
+          "name": "05 · A1: rescue or a safe head"
+        },
+        {
+          "skillId": 99001,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 99001
+          },
+          "name": "06 · A1 fallback"
+        }
+      ]
+    },
+    {
+      "heroId": 43132,
+      "heroTypeId": 3676,
+      "name": "Krisk the Ageless",
+      "rules": [
+        {
+          "skillId": 36703,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 36703
+          },
+          "name": "01 · Opener: Provoke and Increase SPD",
+          "when": {
+            "kind": "championTurnIs",
+            "op": "Eq",
+            "turns": 1
+          }
+        },
+        {
+          "skillId": 36703,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 36703
+          },
+          "name": "02 · Provoke Decay if uncovered",
+          "when": {
+            "kind": "subject",
+            "scope": "Enemies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "heroTypeInSet",
+                      "ids": [
+                        26040,
+                        26050,
+                        26060,
+                        26070
+                      ]
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "hasEffects",
+                        "ids": [
+                          431
+                        ],
+                        "scope": "All",
+                        "matchMode": "AnyOf"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    40
+                  ],
+                  "scope": "Debuffs",
+                  "matchMode": "NoneOf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "skillId": 36705,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 36705
+          },
+          "name": "03 · Extend team buffs"
+        },
+        {
+          "skillId": 36701,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 36701
+          },
+          "name": "04 · A1 fallback"
+        }
+      ]
+    },
+    {
+      "heroId": 61018,
+      "heroTypeId": 7616,
+      "name": "Searsha the Charred",
+      "rules": [
+        {
+          "skillId": 76103,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 76103
+          },
+          "name": "01 · Opener: Hex, Decrease SPD and Decrease DEF",
+          "when": {
+            "kind": "championTurnIs",
+            "op": "Eq",
+            "turns": 1
+          }
+        },
+        {
+          "skillId": 76102,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 76102
+          },
+          "name": "02 · Rescue Titus: apply or activate HP Burn",
+          "when": {
+            "kind": "and",
+            "operands": [
+              {
+                "kind": "devoured",
+                "scope": "Allies",
+                "ids": [
+                  9906
+                ],
+                "heroIds": [
+                  52458
+                ]
+              },
+              {
+                "kind": "subject",
+                "scope": "Enemies",
+                "quantifier": "Any",
+                "inner": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        700
+                      ],
+                      "scope": "All",
+                      "matchMode": "AnyOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "skillId": 76102,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 76102
+          },
+          "name": "03 · Apply Block Buffs to exposed live heads",
+          "when": {
+            "kind": "subject",
+            "scope": "Enemies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                },
+                {
+                  "kind": "not",
+                  "inner": {
+                    "kind": "hasEffects",
+                    "ids": [
+                      431
+                    ],
+                    "scope": "All",
+                    "matchMode": "AnyOf"
+                  }
+                },
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    110
+                  ],
+                  "scope": "Debuffs",
+                  "matchMode": "NoneOf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "skillId": 76103,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 76103
+          },
+          "name": "04 · Cover missing Hex, Decrease DEF or Decrease SPD",
+          "when": {
+            "kind": "subject",
+            "scope": "Enemies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                },
+                {
+                  "kind": "or",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        440
+                      ],
+                      "scope": "Debuffs",
+                      "matchMode": "NoneOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        151
+                      ],
+                      "scope": "Debuffs",
+                      "matchMode": "NoneOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        171
+                      ],
+                      "scope": "Debuffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "skillId": 76102,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 76102
+          },
+          "name": "05 · Apply missing HP Burn",
+          "when": {
+            "kind": "subject",
+            "scope": "Enemies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                },
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    470
+                  ],
+                  "scope": "Debuffs",
+                  "matchMode": "NoneOf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "skillId": 76101,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        700
+                      ],
+                      "scope": "All",
+                      "matchMode": "AnyOf"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "and",
+                        "operands": [
+                          {
+                            "kind": "heroTypeInSet",
+                            "ids": [
+                              26080,
+                              26090,
+                              26100,
+                              26110
+                            ]
+                          },
+                          {
+                            "kind": "not",
+                            "inner": {
+                              "kind": "hasEffects",
+                              "ids": [
+                                431
+                              ],
+                              "scope": "All",
+                              "matchMode": "AnyOf"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        470
+                      ],
+                      "scope": "Debuffs",
+                      "matchMode": "AnyOf"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        410,
+                        411,
+                        670
+                      ],
+                      "scope": "Buffs",
+                      "matchMode": "NoneOf"
+                    },
+                    {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "and",
+                        "operands": [
+                          {
+                            "kind": "heroTypeInSet",
+                            "ids": [
+                              26080,
+                              26090,
+                              26100,
+                              26110
+                            ]
+                          },
+                          {
+                            "kind": "not",
+                            "inner": {
+                              "kind": "hasEffects",
+                              "ids": [
+                                431
+                              ],
+                              "scope": "All",
+                              "matchMode": "AnyOf"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "sorted",
+                "side": "Enemies",
+                "statKey": "Def",
+                "direction": "Ascending",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411,
+                    670
+                  ],
+                  "scope": "Buffs",
+                  "matchMode": "NoneOf"
+                }
+              }
+            ]
+          },
+          "name": "06 · A1: rescue or extend Burn on a safe head"
+        },
+        {
+          "skillId": 76101,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 76101
+          },
+          "name": "07 · A1 fallback"
+        }
+      ]
+    }
+  ],
+  "note": "Hydra. Opening speed order to verify: Androc 309 (9p Protection), Krisk 308, Searsha 289, Wixwell 283, Dorothy 272, Titus 257. Androc stays in base form. Dorothy carries Shield (set), Magma Shield and Krisk Shield. Keep her A3 ready to restore missing shields after Titus is released. Titus A2 requires a shield and excludes Reflect Damage and Serpent's Will on every target. First marker assumed to be Titus; later devours are handled by current board state."
+}

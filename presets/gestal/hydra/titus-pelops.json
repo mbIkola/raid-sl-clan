@@ -1,0 +1,524 @@
+{
+  "id": "bfa8fd2ca5f34e9cbb00eb24767cc095",
+  "name": "Titus + Pelops",
+  "perChampionRules": [],
+  "resets": [],
+  "boss": "hydra",
+  "champions": [
+    {
+      "heroId": 58370,
+      "heroTypeId": 8576,
+      "name": "Androc the Glorious",
+      "rules": [
+        {
+          "skillId": 85703,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 85703
+          },
+          "when": {
+            "kind": "championTurnIs",
+            "op": "Eq",
+            "turns": 1
+          }
+        },
+        {
+          "skillId": 85703,
+          "target": {
+            "kind": "firstMatching",
+            "side": "Allies",
+            "match": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "heroTypeInSet",
+                  "ids": [
+                    9906
+                  ]
+                },
+                {
+                  "kind": "heroIs",
+                  "heroIds": [
+                    52458
+                  ]
+                }
+              ]
+            }
+          },
+          "when": {
+            "kind": "subject",
+            "scope": "Allies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "heroTypeInSet",
+                  "ids": [
+                    9906
+                  ]
+                },
+                {
+                  "kind": "heroIs",
+                  "heroIds": [
+                    52458
+                  ]
+                },
+                {
+                  "kind": "hasEffects",
+                  "ids": [
+                    711
+                  ],
+                  "matchMode": "NoneOf",
+                  "scope": "Buffs"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "skillId": 85702,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 85702
+          }
+        },
+        {
+          "skillId": 85701,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 85701
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 45219,
+      "heroTypeId": 8896,
+      "name": "Vault Keeper Wixwell",
+      "rules": [
+        {
+          "skillId": 88903,
+          "target": {
+            "kind": "firstMatching",
+            "side": "Allies",
+            "match": {
+              "kind": "and",
+              "operands": [
+                {
+                  "kind": "heroTypeInSet",
+                  "ids": [
+                    9906
+                  ]
+                },
+                {
+                  "kind": "heroIs",
+                  "heroIds": [
+                    52458
+                  ]
+                }
+              ]
+            }
+          },
+          "when": {
+            "kind": "championTurnIs",
+            "op": "Eq",
+            "turns": 1
+          }
+        },
+        {
+          "skillId": 88903,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "firstMatching",
+                "side": "Allies",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    280
+                  ],
+                  "matchMode": "NoneOf",
+                  "scope": "Buffs"
+                }
+              }
+            ],
+            "prefer": [
+              {
+                "kind": "firstMatching",
+                "side": "Allies",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "heroTypeInSet",
+                      "ids": [
+                        9906
+                      ]
+                    },
+                    {
+                      "kind": "heroIs",
+                      "heroIds": [
+                        52458
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "when": {
+            "kind": "subject",
+            "scope": "Allies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "hasEffects",
+              "ids": [
+                280
+              ],
+              "matchMode": "NoneOf",
+              "scope": "Buffs"
+            }
+          }
+        },
+        {
+          "skillId": 88902,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 88902
+          }
+        },
+        {
+          "skillId": 88901,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 88901
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 57344,
+      "heroTypeId": 10416,
+      "name": "Pelops the Victor",
+      "rules": [
+        {
+          "skillId": 104103,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "firstMatching",
+                "side": "Allies",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    880
+                  ],
+                  "matchMode": "NoneOf",
+                  "scope": "Buffs"
+                }
+              }
+            ],
+            "prefer": [
+              {
+                "kind": "firstMatching",
+                "side": "Allies",
+                "match": {
+                  "kind": "and",
+                  "operands": [
+                    {
+                      "kind": "heroTypeInSet",
+                      "ids": [
+                        9906
+                      ]
+                    },
+                    {
+                      "kind": "heroIs",
+                      "heroIds": [
+                        52458
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "when": {
+            "kind": "subject",
+            "scope": "Allies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "hasEffects",
+              "ids": [
+                880
+              ],
+              "matchMode": "NoneOf",
+              "scope": "Buffs"
+            }
+          }
+        },
+        {
+          "skillId": 104102,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411,
+                    311,
+                    310
+                  ],
+                  "matchMode": "AnyOf",
+                  "scope": "Buffs"
+                }
+              }
+            ],
+            "prefer": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    410,
+                    411
+                  ],
+                  "matchMode": "AnyOf",
+                  "scope": "Buffs"
+                }
+              }
+            ]
+          },
+          "when": {
+            "kind": "subject",
+            "scope": "Enemies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "hasEffects",
+              "ids": [
+                411,
+                410,
+                311,
+                310
+              ],
+              "matchMode": "AnyOf",
+              "scope": "Buffs"
+            }
+          }
+        },
+        {
+          "skillId": 104101,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 104101
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 52458,
+      "heroTypeId": 9906,
+      "name": "Titus Blackplume",
+      "rules": [
+        {
+          "skillId": 99002,
+          "target": {
+            "kind": "firstMatching",
+            "side": "Enemies",
+            "match": {
+              "kind": "hasEffects",
+              "ids": [
+                431
+              ],
+              "matchMode": "AnyOf",
+              "scope": "All"
+            }
+          },
+          "when": {
+            "kind": "subject",
+            "scope": "Enemies",
+            "quantifier": "Any",
+            "inner": {
+              "kind": "hasEffects",
+              "ids": [
+                431
+              ],
+              "matchMode": "AnyOf",
+              "scope": "All"
+            }
+          }
+        },
+        {
+          "skillId": 99002,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    151,
+                    470
+                  ],
+                  "matchMode": "AnyOf",
+                  "scope": "Debuffs"
+                }
+              }
+            ],
+            "avoid": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    411,
+                    410
+                  ],
+                  "matchMode": "AnyOf",
+                  "scope": "Buffs"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "skillId": 99001,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 99001
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 43132,
+      "heroTypeId": 3676,
+      "name": "Krisk the Ageless",
+      "rules": [
+        {
+          "skillId": 36703,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 36703
+          }
+        },
+        {
+          "skillId": 36705,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 36705
+          }
+        },
+        {
+          "skillId": 36701,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 36701
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 49770,
+      "heroTypeId": 9146,
+      "name": "Ash’nar Dragonsoul",
+      "rules": [
+        {
+          "skillId": 91403,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 91403
+          },
+          "when": {
+            "kind": "championTurnIs",
+            "op": "Eq",
+            "turns": 1
+          }
+        },
+        {
+          "skillId": 91404,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 91404
+          },
+          "when": {
+            "kind": "championTurnIs",
+            "op": "Eq",
+            "turns": 2
+          }
+        },
+        {
+          "skillId": 891402,
+          "target": {
+            "kind": "chain",
+            "selectors": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "or",
+                  "operands": [
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        470
+                      ],
+                      "matchMode": "AnyOf",
+                      "scope": "Debuffs"
+                    },
+                    {
+                      "kind": "hasEffects",
+                      "ids": [
+                        440
+                      ],
+                      "matchMode": "AnyOf",
+                      "scope": "Debuffs"
+                    }
+                  ]
+                }
+              }
+            ],
+            "prefer": [
+              {
+                "kind": "firstMatching",
+                "side": "Enemies",
+                "match": {
+                  "kind": "hasEffects",
+                  "ids": [
+                    700
+                  ],
+                  "matchMode": "AnyOf",
+                  "scope": "All"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "skillId": 891403,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 891403
+          }
+        },
+        {
+          "skillId": 891401,
+          "target": {
+            "kind": "autoFromSkill",
+            "skillId": 891401
+          }
+        }
+      ]
+    }
+  ]
+}
